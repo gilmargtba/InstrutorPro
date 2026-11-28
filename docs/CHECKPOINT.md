@@ -1,5 +1,22 @@
 # Checkpoint do Projeto
 
+## Publicação do quiz e zoom/rota do mapa — produção, 28/11/2026
+
+- Os commits `aecb998`, `d35342b` e `c283125` foram enviados para
+  `codex/mapa-zoom-rota-publica`; o CI `46181142995` aprovou backend e frontend.
+  `origin/main` e a VPS avançaram por fast-forward de `5d86288` a `c283125`.
+- Antes da atualização, o backup de banco e documentos privados foi criado e
+  validado com marcador `20261128T192718Z`. A imagem anterior do frontend foi
+  preservada como `instrutorpro-frontend:pre-quiz-map-20261128` para rollback.
+- Somente o frontend foi reconstruído e recriado. O build na VPS concluiu com
+  os avisos já conhecidos de tamanho do bundle e estilos. Backend, banco,
+  workers e gateway permaneceram ativos. As rotas HTTPS `/aluno/quiz` e
+  `/aluno/instrutores/mapa`, o readiness e o novo bundle responderam corretamente;
+  o backend permaneceu saudável.
+- A conferência de navegação real até o ponto público no aplicativo Google Maps
+  e de gestos de zoom em iPhone/Android físico continua pendente. O link abre o
+  Google Maps; não desenha a rota dentro da plataforma.
+
 ## Zoom de rua e rota ao ponto público — implementação local, 28/11/2026
 
 - Ao selecionar um instrutor na busca, o mapa centra o ponto público de
