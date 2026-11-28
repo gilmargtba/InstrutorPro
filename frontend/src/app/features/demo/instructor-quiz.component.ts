@@ -82,9 +82,33 @@ import {
           <p class="help">Os valores são informados pelos instrutores. Confirme duração e condições diretamente com o profissional.</p>
         </fieldset>
 
+        <fieldset>
+          <legend><span>5</span> O que gostaria de combinar na conversa? (opcional)</legend>
+          <div class="field-row">
+            <label for="quiz-period">Período que prefere
+              <select id="quiz-period" name="period" [ngModel]="period()" (ngModelChange)="period.set($event); copyStatus.set('')">
+                <option value="">Qualquer período</option>
+                <option value="morning">Manhã</option>
+                <option value="afternoon">Tarde</option>
+                <option value="evening">Noite</option>
+              </select>
+            </label>
+            <label for="quiz-goal">Seu objetivo
+              <select id="quiz-goal" name="goal" [ngModel]="goal()" (ngModelChange)="goal.set($event); copyStatus.set('')">
+                <option value="">Prefiro explicar depois</option>
+                <option value="first_license">Começar as aulas práticas</option>
+                <option value="confidence">Ganhar confiança ao dirigir</option>
+                <option value="resume">Retomar a prática</option>
+                <option value="retake">Preparar uma nova tentativa de prova</option>
+              </select>
+            </label>
+          </div>
+          <p class="help">Essas respostas só preparam a mensagem abaixo. Não filtram nem classificam instrutores, e não confirmam horário disponível.</p>
+        </fieldset>
+
         <div class="quiz-actions">
           <button type="submit" [disabled]="directoryLoading() || searching() || !city || !category">{{searching() ? 'Buscando…' : 'Ver instrutores'}}</button>
-          <p>Suas respostas ficam nesta tela e não são salvas como perfil. A busca registra eventos operacionais mínimos.</p>
+          <p>Suas respostas ficam nesta tela e não são salvas como perfil. A busca registra eventos operacionais mínimos; período e objetivo não são enviados à API.</p>
         </div>
       </form>
 
@@ -103,6 +127,13 @@ import {
               <a [routerLink]="['/aluno/instrutores/mapa']" [queryParams]="{uf, cidade:city, local:city + ', ' + uf}">Ver todos no mapa</a>
             </div>
           } @else {
+            <div class="contact-brief">
+              <h3>Mensagem para iniciar a conversa</h3>
+              <p>Confira e copie se quiser. Você decide se vai enviá-la ao abrir o contato do instrutor.</p>
+              <textarea #contactMessageText readonly rows="4" [value]="contactMessage()" aria-label="Mensagem sugerida para o instrutor"></textarea>
+              <button type="button" (click)="copyMessage(contactMessageText)">Copiar mensagem</button>
+              @if (copyStatus()) {<p role="status">{{copyStatus()}}</p>}
+            </div>
             <div class="result-list">
               @for (instructor of results(); track instructor.id) {
                 <article class="result-card">
@@ -136,6 +167,7 @@ export class InstructorQuizComponent {
   readonly searchError = signal(false);
   readonly searched = signal(false);
   readonly results = signal<SearchInstructor[]>([]);
+  readonly copyStatus = signal('');
   readonly categories = ['A', 'B', 'C', 'D', 'E'];
   uf = '';
   city = '';
@@ -143,6 +175,8 @@ export class InstructorQuizComponent {
   transmission = '';
   vehicle = '';
   maxPrice: number | null = null;
+  readonly period = signal('');
+  readonly goal = signal('');
   private searchRevision = 0;
 
   constructor() { this.loadDirectory(); }
@@ -164,6 +198,7 @@ export class InstructorQuizComponent {
     this.searchError.set(false);
     this.searching.set(false);
     this.results.set([]);
+    this.copyStatus.set('');
   }
 
   findInstructors(): void {
@@ -203,4 +238,32 @@ export class InstructorQuizComponent {
 
   photoUrl(path: string): string { return publicMediaUrl(path) ?? ''; }
   formatPrice(value: number): string { return new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL'}).format(Number(value)); }
+
+  contactMessage(): string {
+    const periodLabels: Record<string, string> = {morning: 'pela manhã', afternoon: 'à tarde', evening: 'à noite'};
+    const goalLabels: Record<string, string> = {
+      first_license: 'começar as aulas práticas',
+      confidence: 'ganhar confiança ao dirigir',
+      resume: 'retomar a prática de direção',
+      retake: 'me preparar para uma nova tentativa de prova',
+    };
+    const parts = [
+      `Olá! Encontrei seu perfil na InstrutorProCNH para aulas da categoria ${this.category} em ${this.city}/${this.uf}.`,
+    ];
+    if (goalLabels[this.goal()]) parts.push(`Gostaria de ${goalLabels[this.goal()]}.`);
+    if (periodLabels[this.period()]) parts.push(`Prefiro aulas ${periodLabels[this.period()]}.`);
+    parts.push('Você atende nessa região? Podemos confirmar horários, valor e condições das aulas?');
+    return parts.join(' ');
+  }
+
+  async copyMessage(textarea: HTMLTextAreaElement): Promise<void> {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard indisponível');
+      await navigator.clipboard.writeText(this.contactMessage());
+      this.copyStatus.set('Mensagem copiada. Abra o perfil e cole-a se decidir conversar com o instrutor.');
+    } catch {
+      textarea.select();
+      this.copyStatus.set('Não foi possível copiar automaticamente. Selecione e copie o texto acima.');
+    }
+  }
 }

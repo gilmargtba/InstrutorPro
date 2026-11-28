@@ -76,4 +76,50 @@ describe('InstructorQuizComponent', () => {
     expect(quiz.results()).toEqual([]);
     expect(quiz.searched()).toBeFalse();
   });
+
+  it('keeps conversation preferences on the device without sending them as search filters', () => {
+    const fixture = TestBed.createComponent(InstructorQuizComponent);
+    const quiz = fixture.componentInstance;
+    quiz.uf = 'GO';
+    quiz.city = 'Goiatuba';
+    quiz.category = 'B';
+    quiz.period.set('morning');
+    quiz.goal.set('confidence');
+    quiz.findInstructors();
+
+    expect(search).toHaveBeenCalledOnceWith(-18.01, -49.37, {
+      location: 'Goiatuba, GO', radius: null, category: 'B', transmission: '',
+      vehicleAvailable: null, maxPrice: null, ordering: 'price',
+    }, 'GO', 'Goiatuba');
+    expect(quiz.contactMessage()).toContain('ganhar confiança ao dirigir');
+    expect(quiz.contactMessage()).toContain('Prefiro aulas pela manhã');
+    fixture.detectChanges();
+    const message = (fixture.nativeElement as HTMLElement).querySelector<HTMLTextAreaElement>('textarea[readonly]');
+    expect(message?.value).toContain('Prefiro aulas pela manhã');
+    quiz.period.set('evening');
+    fixture.detectChanges();
+    expect(quiz.searched()).toBeTrue();
+    expect(quiz.contactMessage()).toContain('Prefiro aulas à noite');
+    expect(message?.value).toContain('Prefiro aulas à noite');
+  });
+
+  it('copies the suggested message only after an explicit click', async () => {
+    const clipboardDescriptor = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+    const writeText = jasmine.createSpy('writeText').and.resolveTo();
+    Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText}});
+    try {
+      const quiz = TestBed.createComponent(InstructorQuizComponent).componentInstance;
+      quiz.uf = 'GO';
+      quiz.city = 'Goiatuba';
+      quiz.category = 'B';
+      const textarea = document.createElement('textarea');
+      expect(writeText).not.toHaveBeenCalled();
+      await quiz.copyMessage(textarea);
+      expect(writeText).toHaveBeenCalledOnceWith(quiz.contactMessage());
+      expect(quiz.copyStatus()).toContain('copiada');
+    } finally {
+      if (clipboardDescriptor) Object.defineProperty(navigator, 'clipboard', clipboardDescriptor);
+      else Reflect.deleteProperty(navigator, 'clipboard');
+    }
+  });
 });

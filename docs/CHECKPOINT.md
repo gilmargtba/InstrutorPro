@@ -1,5 +1,22 @@
 # Checkpoint do Projeto
 
+## Quiz: contexto para contato — implementação local, 28/11/2026
+
+- O quiz ganhou duas respostas opcionais: período preferido (manhã, tarde ou
+  noite) e objetivo da aula. Após encontrar instrutores, monta uma mensagem
+  revisável que o aluno pode copiar e usar voluntariamente no contato do perfil.
+- Essas respostas permanecem apenas na tela; não entram na chamada de busca,
+  não classificam instrutores, não confirmam agenda e não são persistidas pela
+  plataforma. O botão de cópia exige ação explícita e oferece seleção manual
+  quando a área de transferência não está disponível.
+- A disponibilidade dos instrutores ainda existe somente como resumo livre.
+  Filtro de horário exigiria dado estruturado declarado pelo profissional e
+  testes de integração backend com PostGIS, indisponível neste ambiente local.
+  O matching persistido MCH-001 e seus gates continuam pendentes.
+- Validação local: 128 testes Angular, build web e build móvel aprovados. Os
+  avisos de orçamento de bundle e estilos continuam. Não houve mudança no
+  backend, banco, API ou VPS.
+
 ## Quiz público de busca guiada — implementação local, 28/11/2026
 
 - A página `/aluno/quiz` permite escolher UF, cidade com perfis publicados,
