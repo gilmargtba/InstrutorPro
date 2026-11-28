@@ -1,6 +1,6 @@
 # Checkpoint do Projeto
 
-## Menu Blog e guia do instrutor — implementação local, 28/11/2026
+## Menu Blog e guia do instrutor — produção, 28/11/2026
 
 - O site web ganhou o menu Blog, índice editorial e guia original sobre as
   etapas para atuar como instrutor de trânsito autônomo. A página segue a
@@ -10,10 +10,9 @@
   orienta a consultar o procedimento vigente da UF. Não altera elegibilidade,
   credenciamento, coleta de documentos ou regras de publicação.
 - Validação local: 123 testes Angular, build de produção e `git diff --check`
-  aprovados. O build mantém avisos de orçamento de bundle e estilos. Sem push
-  ou deploy.
+  aprovados. O build mantém avisos de orçamento de bundle e estilos.
 
-## Cartões de instrutores por cidade — implementação local, 28/11/2026
+## Cartões de instrutores por cidade — produção, 28/11/2026
 
 - A lista por UF e cidade exibe cartões compactos com foto de perfil aprovada ou
   iniciais, nome, cidade de atendimento, veículo, menor valor de aula e categorias
@@ -25,7 +24,17 @@
   122 testes Angular aprovados. O build manteve avisos de orçamento de bundle e
   estilos já existentes. O pytest no Windows não inicia sem GDAL e o Docker
   local não está ativo; a suíte backend depende do ambiente com PostGIS.
-  Sem push ou deploy.
+  O CI executou a suíte backend com PostGIS após o push.
+- Os commits `f78da7e`, `4f5bdc8` e o ajuste de formatação `4d4f5ca`
+  avançaram `origin/main` por fast-forward. O CI `46173033702` passou nos
+  jobs backend e frontend. Na VPS, o backup validado de banco e documentos
+  privados tem marcador `20261128T175830Z`; as imagens anteriores de backend
+  e frontend estão etiquetadas `pre-blog-cards-20261128` para rollback.
+- A VPS avançou por `git pull --ff-only` para `4d4f5ca`. Backend e frontend
+  foram reconstruídos e reiniciados; banco, worker, scheduler e gateway foram
+  preservados. Backend saudável, Django check e migration check aprovados.
+  Home, Blog, guia, mapa, resumo público de instrutores e readiness responderam
+  HTTP 200. O navegador confirmou menu, guia e cartões com dados reais públicos.
 
 ## Zoom do ponto público na busca — produção, 15/11/2026
 
