@@ -1,5 +1,19 @@
 # Checkpoint do Projeto
 
+## Cartões de instrutores por cidade — implementação local, 28/11/2026
+
+- A lista por UF e cidade exibe cartões compactos com foto de perfil aprovada ou
+  iniciais, nome, cidade de atendimento, veículo, menor valor de aula e categorias
+  com oferta ativa. O clique continua abrindo o instrutor no mapa e seu contato.
+- O resumo público de UFs recebeu esses campos a partir dos mesmos registros já
+  autorizados para busca. A foto permanece atrás da rota pública controlada;
+  documentos privados e endereço residencial não são expostos.
+- Validação local: Ruff, compilação Python, `git diff --check`, build Angular e
+  122 testes Angular aprovados. O build manteve avisos de orçamento de bundle e
+  estilos já existentes. O pytest no Windows não inicia sem GDAL e o Docker
+  local não está ativo; a suíte backend depende do ambiente com PostGIS.
+  Sem push ou deploy.
+
 ## Zoom do ponto público na busca — produção, 15/11/2026
 
 - A seleção de um instrutor centraliza seu marcador no mapa. O controle

@@ -6,7 +6,7 @@ export interface SearchInstructor { id:string;display_name:string;latitude:numbe
 export interface GeocodingResult { id:string;label:string;latitude:number;longitude:number;place_type:string;city:string;uf:string;uf_resolution:'RESOLVED'|'NEEDS_CONFIRMATION';bbox:number[]|null }
 export interface GeocodeResponse { results:GeocodingResult[];provider:string }
 interface SearchResponse { count:number;results:SearchInstructor[] }
-export interface InstructorDirectoryEntry { id:string;display_name:string;latitude:number;longitude:number }
+export interface InstructorDirectoryEntry { id:string;display_name:string;latitude:number;longitude:number;categories?:string[];profile_photo_url?:string|null;price_amount?:number;price_from?:boolean;vehicle?:{make:string;model:string;year:number;transmission:string}|null }
 export interface InstructorStateSummary { uf:string;count:number;search_location:string;cities:{name:string;count:number;instructors?:InstructorDirectoryEntry[]}[] }
 interface StateSummaryResponse { states:InstructorStateSummary[] }
 export interface AvailabilityInterestPolicy { enabled:boolean;retention_days?:number;privacy_notice_version?:string;consent_version?:string;consent_text?:string }

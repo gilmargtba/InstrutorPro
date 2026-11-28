@@ -46,6 +46,7 @@ def published_instructor_directory():
         .filter(service_area__public_service_location__isnull=False)
         .filter(eligible_offer)
         .select_related("service_area")
+        .prefetch_related("offers", "profile_photos")
         .distinct()
         .order_by("service_area__uf", "service_area__city", "display_name", "id")
     )

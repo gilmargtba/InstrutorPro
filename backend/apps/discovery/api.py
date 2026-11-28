@@ -568,14 +568,16 @@ class InstructorSearchView(APIView):
 
     @staticmethod
     def _photo_url(row):
-        photo = (
-            row.profile_photos.filter(
-                status="APPROVED",
-                publication_authorized_at__isnull=False,
-                data_mode=DataMode.SYNTHETIC if row.is_demo else DataMode.REAL,
-            )
-            .order_by("-uploaded_at")
-            .first()
+        expected_mode = DataMode.SYNTHETIC if row.is_demo else DataMode.REAL
+        photo = max(
+            (
+                candidate for candidate in row.profile_photos.all()
+                if candidate.status == "APPROVED"
+                and candidate.publication_authorized_at is not None
+                and candidate.data_mode == expected_mode
+            ),
+            key=lambda candidate: candidate.uploaded_at,
+            default=None,
         )
         return f"/api/v1/instructors/profile-photos/{photo.id}/" if photo else None
 
@@ -778,6 +780,16 @@ class InstructorStateSummaryView(APIView):
                     "display_name": row.display_name,
                     "latitude": round(area.public_service_location.y, 5),
                     "longitude": round(area.public_service_location.x, 5),
+                    "categories": sorted({
+                        offer.category for offer in row.offers.all()
+                        if offer.is_active
+                        and offer.category in row.categories
+                        and offer.data_mode == (
+                            DataMode.SYNTHETIC if row.is_demo else DataMode.REAL
+                        )
+                    }),
+                    "profile_photo_url": InstructorSearchView._photo_url(row),
+                    **InstructorSearchView._commercial_summary(row),
                 }
             )
         results = []

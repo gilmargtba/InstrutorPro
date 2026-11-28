@@ -102,7 +102,18 @@ import { WhatsappLinkService } from '../../core/whatsapp-link.service';
                       </button>
                       @for (instructor of city.instructors ?? []; track instructor.id) {
                         <button type="button" class="directory-instructor" (click)="openDirectoryInstructor(state.uf, city.name, instructor)" [attr.aria-label]="'Ver ' + instructor.display_name + ' no mapa e opções de contato'">
-                          <i class="pi pi-user"></i><span>{{ instructor.display_name }}</span><small>Mapa e contato <i class="pi pi-arrow-right"></i></small>
+                          <span class="directory-avatar" aria-hidden="true">
+                            @if (instructor.profile_photo_url) {<img [src]="photoUrl(instructor.profile_photo_url)" alt="">}
+                            @else { {{ initials(instructor.display_name) }} }
+                          </span>
+                          <span class="directory-instructor-details">
+                            <strong>{{ instructor.display_name }}</strong>
+                            <small>Atende em {{ city.name }}/{{ state.uf }}</small>
+                            @if (instructor.vehicle) {<small>Veículo: {{ instructor.vehicle.make }} {{ instructor.vehicle.model }}</small>}
+                            @if (instructor.price_amount != null) {<small class="directory-price">{{ instructor.price_from ? 'A partir de ' : 'Aula: ' }}{{ formatPrice(instructor.price_amount) }}</small>}
+                            @if (instructor.categories?.length) {<span class="directory-categories">@for (category of instructor.categories; track category) {<small>Categoria {{ category }}</small>}</span>}
+                          </span>
+                          <i class="pi pi-chevron-right directory-arrow" aria-hidden="true"></i>
                         </button>
                       }
                     </div>
@@ -806,6 +817,8 @@ export class InstructorMapComponent implements AfterViewInit, OnDestroy {
   }
 
   photoUrl(path:string):string { return publicMediaUrl(path) ?? ''; }
+
+  formatPrice(value:number):string { return new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(value)); }
 
   private scrollToResults() {
     setTimeout(() => document.getElementById('resultado-busca')?.scrollIntoView({ behavior: 'smooth' }));

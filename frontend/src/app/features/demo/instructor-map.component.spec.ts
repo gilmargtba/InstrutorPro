@@ -112,6 +112,8 @@ describe('InstructorMapComponent geolocation', () => {
       uf: 'GO', count: 1, search_location: 'Formosa', cities: [{
         name: 'Formosa', count: 1, instructors: [{
           id: 'published', display_name: 'Instrutor Publicado', latitude: -15.54, longitude: -47.34,
+          categories: ['A', 'B'], price_amount: 90, price_from: true,
+          vehicle: {make: 'Volkswagen', model: 'Gol', year: 2020, transmission: 'MANUAL'},
         }],
       }],
     }]}));
@@ -130,6 +132,9 @@ describe('InstructorMapComponent geolocation', () => {
     const directory = fixture.nativeElement.querySelector('.instructor-directory') as HTMLElement;
     expect(locationButton.compareDocumentPosition(directory) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(directory.textContent).toContain('Formosa');
+    expect(directory.textContent).toContain('Volkswagen Gol');
+    expect(directory.textContent).toContain('R$ 90,00');
+    expect(directory.textContent).toContain('Categoria A');
     const instructorButton = directory.querySelector('.directory-instructor') as HTMLButtonElement;
     instructorButton.click();
     expect(search).toHaveBeenCalledWith(-15.54, -47.34, fixture.componentInstance.filters, 'GO', 'Formosa', 'published');

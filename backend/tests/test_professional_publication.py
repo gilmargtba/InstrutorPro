@@ -617,6 +617,13 @@ def test_national_summary_counts_only_published_instructors(actor):
                                 "display_name": profile.display_name,
                                 "latitude": -30.0346,
                                 "longitude": -51.2177,
+                                "categories": ["B"],
+                                "profile_photo_url": None,
+                                "price_amount": 90.0,
+                                "offer_category": "B",
+                                "price_from": False,
+                                "duration_minutes": 60,
+                                "vehicle": None,
                             }
                             for profile in sorted(
                                 (first, second), key=lambda item: (item.display_name, item.id)
@@ -639,6 +646,13 @@ def test_national_summary_counts_only_published_instructors(actor):
                                 "display_name": profile.display_name,
                                 "latitude": -30.0346,
                                 "longitude": -51.2177,
+                                "categories": ["B"],
+                                "profile_photo_url": None,
+                                "price_amount": 90.0,
+                                "offer_category": "B",
+                                "price_from": False,
+                                "duration_minutes": 60,
+                                "vehicle": None,
                             }
                         ],
                     }
@@ -667,6 +681,13 @@ def test_city_summary_and_city_search_only_include_matching_published_profiles(a
                     "display_name": second.display_name,
                     "latitude": -29.17,
                     "longitude": -51.18,
+                    "categories": ["B"],
+                    "profile_photo_url": None,
+                    "price_amount": 90.0,
+                    "offer_category": "B",
+                    "price_from": False,
+                    "duration_minutes": 60,
+                    "vehicle": None,
                 }
             ],
         },
@@ -679,6 +700,13 @@ def test_city_summary_and_city_search_only_include_matching_published_profiles(a
                     "display_name": first.display_name,
                     "latitude": -30.0346,
                     "longitude": -51.2177,
+                    "categories": ["B"],
+                    "profile_photo_url": None,
+                    "price_amount": 90.0,
+                    "offer_category": "B",
+                    "price_from": False,
+                    "duration_minutes": 60,
+                    "vehicle": None,
                 }
             ],
         },
