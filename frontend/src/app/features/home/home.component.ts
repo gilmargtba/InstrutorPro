@@ -23,6 +23,7 @@ import { Router, RouterLink } from '@angular/router';
         <div class="hero-links">
           <button type="button" class="location-link" (click)="useLocation()"><i class="pi pi-crosshairs" aria-hidden="true"></i> Usar minha localização</button>
           <a routerLink="/aluno/instrutores">Ver cidades com instrutores <i class="pi pi-arrow-right" aria-hidden="true"></i></a>
+          <a routerLink="/aluno/quiz">Responder quiz rápido <i class="pi pi-arrow-right" aria-hidden="true"></i></a>
         </div>
         @if (locationError) { <p class="location-error" role="alert">{{ locationError }}</p> }
       </div>

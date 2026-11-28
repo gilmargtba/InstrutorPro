@@ -1,11 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { StudentLocationService } from '../../core/student-location.service';
 
 @Component({
   selector: 'app-mobile-student-home',
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   template: `
     <section class="mobile-home">
       <p class="eyebrow">InstrutorProCNH</p>
@@ -25,6 +25,7 @@ import { StudentLocationService } from '../../core/student-location.service';
         </select>
         <button class="submit" type="submit">Encontrar instrutores</button>
       </form>
+      <a class="quiz-link" routerLink="/aluno/quiz">Prefere ajuda para escolher? Faça o quiz rápido</a>
       @if (error()) { <p class="error" role="alert">{{error()}}</p> }
       <p class="privacy">A localização é solicitada só após seu toque. Se negar, continue pela cidade ou CEP.</p>
     </section>
@@ -35,7 +36,7 @@ import { StudentLocationService } from '../../core/student-location.service';
     p{color:#527083}.locate,.submit{display:flex;align-items:center;justify-content:center;gap:.7rem;width:100%;min-height:3.6rem;border:0;border-radius:1rem;font-weight:800;font-size:1rem;cursor:pointer}
     .locate{margin-top:2rem;background:#e6f5f3;color:#0d6771}.submit{margin-top:1.5rem;background:#ef762d;color:#fff}
     .divider{text-align:center;margin:1.8rem 0;color:#5d7782}form{display:grid;gap:.65rem}label{font-weight:800;color:#163e57;margin-top:.7rem}input,select{width:100%;min-height:3.4rem;border:1px solid #bcd3d0;border-radius:.85rem;padding:.8rem;background:#fff}
-    .error{color:#982d26}.privacy{font-size:.82rem;margin-top:1.4rem}
+    .error{color:#982d26}.privacy{font-size:.82rem;margin-top:1.4rem}.quiz-link{display:block;margin-top:1.4rem;color:#087f83;font-weight:750;text-align:center}
   `],
 })
 export class MobileStudentHomeComponent {

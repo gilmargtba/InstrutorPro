@@ -1,23 +1,23 @@
 import { TestBed } from '@angular/core/testing';
-import { Router } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { StudentLocationService } from '../../core/student-location.service';
 import { MobileStudentHomeComponent } from './mobile-student-home.component';
 
 describe('MobileStudentHomeComponent', () => {
-  let router: jasmine.SpyObj<Router>;
+  let router: Router;
   let location: jasmine.SpyObj<StudentLocationService>;
 
   beforeEach(async () => {
-    router = jasmine.createSpyObj('Router', ['navigate']);
-    router.navigate.and.resolveTo(true);
     location = jasmine.createSpyObj('StudentLocationService', ['currentPosition', 'handOff']);
     await TestBed.configureTestingModule({
       imports: [MobileStudentHomeComponent],
       providers: [
-        { provide: Router, useValue: router },
+        provideRouter([]),
         { provide: StudentLocationService, useValue: location },
       ],
     }).compileComponents();
+    router = TestBed.inject(Router);
+    spyOn(router, 'navigate').and.resolveTo(true);
   });
 
   it('requires a place and carries the selected A–E category', () => {

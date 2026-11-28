@@ -1,5 +1,23 @@
 # Checkpoint do Projeto
 
+## Quiz público de busca guiada — implementação local, 28/11/2026
+
+- A página `/aluno/quiz` permite escolher UF, cidade com perfis publicados,
+  categoria, câmbio, uso do veículo do instrutor e preço máximo por aula. O
+  acesso foi incluído no menu, na home web e na home do aplicativo móvel.
+- O resultado usa a API de busca existente, que aplica a elegibilidade e a
+  publicação no backend. Perfis são ordenados pelo menor preço anunciado e cada
+  cartão explica os filtros atendidos e abre o perfil público para contato.
+  Nenhuma resposta é guardada como perfil do aluno; a busca mantém os eventos
+  operacionais mínimos já existentes.
+- Horário, receio de dirigir e preferência por gênero não entram no filtro,
+  pois não há dados estruturados e verificados para esses critérios. Esta é uma
+  busca guiada de descoberta, não conclui o matching persistido MCH-001 nem
+  altera as regras de publicação.
+- Validação local: 126 testes Angular, builds web e móvel aprovados, com os
+  avisos de orçamento de bundle e estilos já existentes. Não houve teste em
+  dispositivo físico nem alteração na API, no banco ou na VPS.
+
 ## Menu Blog e guia do instrutor — produção, 28/11/2026
 
 - O site web ganhou o menu Blog, índice editorial e guia original sobre as
