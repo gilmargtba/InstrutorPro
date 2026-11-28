@@ -21,10 +21,13 @@ import { ProfessionalVerificationComponent } from './features/account/profession
 import { MobileStudentHomeComponent } from './features/home/mobile-student-home.component';
 import { AppDownloadComponent } from './features/home/app-download.component';
 import { CFCDashboardComponent, CFCEntryComponent, CFCInstructorActivationComponent, CFCUnavailableComponent, ProfessionalLandingComponent } from './features/cfc/cfc-pages.component';
+import { BlogIndexComponent, InstructorGuideComponent } from './features/blog/blog-pages.component';
 
 const webRoutes: Routes = [
   { path:'', component:HomeComponent, title:'InstrutorProCNH — Sua jornada para a CNH' },
   { path:'baixar-app', component:AppDownloadComponent, title:'Instalar app — InstrutorProCNH' },
+  { path:'blog', component:BlogIndexComponent, title:'Blog — InstrutorProCNH' },
+  { path:'blog/como-ser-instrutor-autonomo', component:InstructorGuideComponent, title:'Como começar como instrutor de trânsito autônomo — InstrutorProCNH' },
   { path:'entrar', component:LoginComponent, title:'Entrar — InstrutorProCNH' },
   { path:'recuperar-senha', component:PasswordResetRequestComponent, title:'Recuperar senha — InstrutorProCNH' },
   { path:'redefinir-senha', component:PasswordResetConfirmComponent, title:'Redefinir senha — InstrutorProCNH' },

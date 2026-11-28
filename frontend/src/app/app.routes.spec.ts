@@ -13,3 +13,8 @@ it('offers the no-instructor page on web and mobile', () => {
   expect(routes.some(route => route.path === 'aluno/sem-instrutor')).toBeTrue();
   expect(mobileRoutes.some(route => route.path === 'aluno/sem-instrutor')).toBeTrue();
 });
+
+it('offers the blog index and instructor guide on the web', () => {
+  expect(routes.some(route => route.path === 'blog')).toBeTrue();
+  expect(routes.some(route => route.path === 'blog/como-ser-instrutor-autonomo')).toBeTrue();
+});

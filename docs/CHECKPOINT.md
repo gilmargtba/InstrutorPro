@@ -1,5 +1,18 @@
 # Checkpoint do Projeto
 
+## Menu Blog e guia do instrutor — implementação local, 28/11/2026
+
+- O site web ganhou o menu Blog, índice editorial e guia original sobre as
+  etapas para atuar como instrutor de trânsito autônomo. A página segue a
+  estrutura de leitura da referência, com sumário, seções, fontes oficiais e
+  caminhos para cadastro e busca. A identidade InstrutorProCNH foi preservada.
+- O conteúdo distingue autorização oficial do Detran da revisão interna e
+  orienta a consultar o procedimento vigente da UF. Não altera elegibilidade,
+  credenciamento, coleta de documentos ou regras de publicação.
+- Validação local: 123 testes Angular, build de produção e `git diff --check`
+  aprovados. O build mantém avisos de orçamento de bundle e estilos. Sem push
+  ou deploy.
+
 ## Cartões de instrutores por cidade — implementação local, 28/11/2026
 
 - A lista por UF e cidade exibe cartões compactos com foto de perfil aprovada ou
