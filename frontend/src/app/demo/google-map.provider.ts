@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { publicMediaUrl } from '../core/api-url';
 import { loadGoogleMaps } from './google-maps-loader';
-import { MapProvider } from './map.provider';
+import { MapProvider, SELECTED_POINT_MAX_ZOOM } from './map.provider';
 import { SearchInstructor } from './instructor-search.provider';
 
 @Injectable({ providedIn: 'root' })
@@ -26,7 +26,7 @@ export class GoogleMapProvider implements MapProvider {
     this.map = new Map(element, {
       center: { lat: -14.2, lng: -51.9 }, zoom: 4, mapId,
       clickableIcons: false, mapTypeControl: false, streetViewControl: false,
-      maxZoom: 20,
+      maxZoom: SELECTED_POINT_MAX_ZOOM,
     });
     this.map.addListener('zoom_changed', () => {
       const position = this.selectedId ? this.markers.get(this.selectedId)?.position : undefined;
@@ -89,7 +89,7 @@ export class GoogleMapProvider implements MapProvider {
     const position = marker?.position;
     if (position) {
       this.map?.panTo(position);
-      if ((this.map?.getZoom() ?? 0) < 18) this.map?.setZoom(18);
+      if ((this.map?.getZoom() ?? 0) < 16) this.map?.setZoom(16);
     }
   }
 
@@ -97,11 +97,11 @@ export class GoogleMapProvider implements MapProvider {
     if (!this.map || this.atMaxZoom()) return false;
     const position = this.selectedId ? this.markers.get(this.selectedId)?.position : undefined;
     if (position) this.map.setCenter(position);
-    this.map.setZoom(Math.min((this.map.getZoom() ?? 4) + 1, 20));
+    this.map.setZoom(Math.min((this.map.getZoom() ?? 4) + 1, SELECTED_POINT_MAX_ZOOM));
     return true;
   }
 
-  atMaxZoom(): boolean { return (this.map?.getZoom() ?? 0) >= 20; }
+  atMaxZoom(): boolean { return (this.map?.getZoom() ?? 0) >= SELECTED_POINT_MAX_ZOOM; }
 
   refresh(): void {
     const center = this.map?.getCenter();

@@ -1,5 +1,21 @@
 # Checkpoint do Projeto
 
+## Zoom de rua e rota ao ponto público — implementação local, 28/11/2026
+
+- Ao selecionar um instrutor na busca, o mapa centra o ponto público de
+  atendimento no nível 16. O botão de aproximação avança até o nível 18, quando
+  informa o limite; Google Maps web e Leaflet móvel/alternativo compartilham
+  esse teto. A seleção mantém o marcador no centro durante o zoom.
+- O cartão e o mapa do instrutor selecionado oferecem “Ver rota”. O link abre
+  o Google Maps com a coordenada **pública aproximada** como destino e sem
+  origem no URL. O visitante pode permitir que o Google use sua localização ou
+  informar a origem lá. A rota não é desenhada na plataforma, não aponta para
+  residência e não grava a posição do aluno neste novo fluxo.
+- Validação local: 128 testes Angular e builds web/móvel aprovados. Persistem
+  avisos de orçamento do bundle e estilos. Não houve mudança na API, banco ou
+  VPS; interação em dispositivo real e rota retornada pelo Google ainda exigem
+  conferência manual.
+
 ## Quiz: contexto para contato — implementação local, 28/11/2026
 
 - O quiz ganhou duas respostas opcionais: período preferido (manhã, tarde ou

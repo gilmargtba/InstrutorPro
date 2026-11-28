@@ -240,6 +240,10 @@ import { WhatsappLinkService } from '../../core/whatsapp-link.service';
           @if (selected) {
             <div class="selected-map-zoom">
               <button type="button" (click)="zoomToSelected()" [attr.aria-label]="'Aproximar o ponto público de ' + selected.display_name" title="Aproximar o instrutor selecionado">+</button>
+              <a [href]="directionsUrl(selected)" target="_blank" rel="noopener noreferrer"
+                 [attr.aria-label]="'Abrir rota no Google Maps até a área pública de ' + selected.display_name">
+                <i class="pi pi-directions" aria-hidden="true"></i> Ver rota
+              </a>
               @if (zoomMessage) {<span role="status">{{ zoomMessage }}</span>}
             </div>
           }
@@ -318,6 +322,10 @@ import { WhatsappLinkService } from '../../core/whatsapp-link.service';
                       <button type="button" class="show-location" (click)="$event.stopPropagation(); showPublicPoint(instructor)" [attr.aria-label]="'Ver ponto público aproximado de ' + instructor.display_name + ' no mapa'">
                         <i class="pi pi-map-marker"></i> Ver ponto aproximado
                       </button>
+                      <a [href]="directionsUrl(instructor)" target="_blank" rel="noopener noreferrer"
+                         (click)="$event.stopPropagation()" [attr.aria-label]="'Abrir rota no Google Maps até a área pública de ' + instructor.display_name">
+                        Ver rota
+                      </a>
                       <button type="button" class="whatsapp" (click)="$event.stopPropagation(); contact(instructor)"><i class="pi pi-whatsapp"></i> Chamar no WhatsApp</button>
                     </div>
                   </article>
@@ -329,7 +337,7 @@ import { WhatsappLinkService } from '../../core/whatsapp-link.service';
 
         <p class="map-credit">
           @if (mapSource() === 'maptiler') {© MapTiler · OpenStreetMap ·}
-          Coordenadas representam áreas aproximadas de atendimento.
+          Coordenadas e rotas terminam na área pública aproximada de atendimento, não em endereço residencial. O Google Maps pode pedir a origem ao abrir a rota.
         </p>
       </div>
       @if (interestDialogOpen && interestPolicy?.enabled) {
@@ -721,6 +729,14 @@ export class InstructorMapComponent implements AfterViewInit, OnDestroy {
   zoomToSelected() {
     if (!this.selected) return;
     this.zoomMessage = this.map.zoomSelected() ? '' : 'Zoom máximo atingido. O mapa permanece no ponto público do instrutor selecionado.';
+  }
+
+  directionsUrl(item: SearchInstructor): string {
+    const parameters = new URLSearchParams({
+      api: '1', destination: `${item.latitude},${item.longitude}`, travelmode: 'driving',
+    });
+    // Google Maps resolves the origin only after the visitor opens the link.
+    return `https://www.google.com/maps/dir/?${parameters}`;
   }
 
   onMapWheel(event: WheelEvent) {

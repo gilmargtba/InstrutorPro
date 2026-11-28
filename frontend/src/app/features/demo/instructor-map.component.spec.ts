@@ -146,6 +146,13 @@ describe('InstructorMapComponent geolocation', () => {
     (fixture.nativeElement.querySelector('.show-location') as HTMLButtonElement).click();
     expect(select).toHaveBeenCalledWith('published');
     expect(fixture.componentInstance.view).toBe('map');
+    const directions = fixture.nativeElement.querySelector('.selected-map-zoom a') as HTMLAnchorElement;
+    const directionsUrl = new URL(directions.href);
+    expect(directionsUrl.hostname).toBe('www.google.com');
+    expect(directionsUrl.pathname).toBe('/maps/dir/');
+    expect(directionsUrl.searchParams.get('destination')).toBe('-15.54,-47.34');
+    expect(directionsUrl.searchParams.has('origin')).toBeFalse();
+    expect(directions.target).toBe('_blank');
     (fixture.nativeElement.querySelector('.selected-map-zoom button') as HTMLButtonElement).click();
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.selected-map-zoom [role="status"]')?.textContent).toContain('Zoom máximo atingido');

@@ -12,7 +12,7 @@ describe('GoogleMapProvider public point selection', () => {
     provider.select('instructor');
 
     expect(map.panTo).toHaveBeenCalledWith(point);
-    expect(map.setZoom).toHaveBeenCalledWith(18);
+    expect(map.setZoom).toHaveBeenCalledWith(16);
     expect(marker.content.classList.contains('selected')).toBeTrue();
   });
 
@@ -21,11 +21,11 @@ describe('GoogleMapProvider public point selection', () => {
     const map = jasmine.createSpyObj<google.maps.Map>('Map', ['getZoom', 'setZoom', 'setCenter']);
     const point = {lat: -15.54, lng: -47.34};
     Object.assign(provider, {map, markers: new Map([['instructor', {position: point}]]), selectedId: 'instructor'});
-    map.getZoom.and.returnValue(19);
+    map.getZoom.and.returnValue(17);
     expect(provider.zoomSelected()).toBeTrue();
     expect(map.setCenter).toHaveBeenCalledWith(point);
-    expect(map.setZoom).toHaveBeenCalledWith(20);
-    map.getZoom.and.returnValue(20);
+    expect(map.setZoom).toHaveBeenCalledWith(18);
+    map.getZoom.and.returnValue(18);
     expect(provider.zoomSelected()).toBeFalse();
     expect(map.setZoom).toHaveBeenCalledTimes(1);
   });
