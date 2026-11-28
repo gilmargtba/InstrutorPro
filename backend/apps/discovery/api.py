@@ -571,7 +571,8 @@ class InstructorSearchView(APIView):
         expected_mode = DataMode.SYNTHETIC if row.is_demo else DataMode.REAL
         photo = max(
             (
-                candidate for candidate in row.profile_photos.all()
+                candidate
+                for candidate in row.profile_photos.all()
                 if candidate.status == "APPROVED"
                 and candidate.publication_authorized_at is not None
                 and candidate.data_mode == expected_mode
@@ -780,14 +781,16 @@ class InstructorStateSummaryView(APIView):
                     "display_name": row.display_name,
                     "latitude": round(area.public_service_location.y, 5),
                     "longitude": round(area.public_service_location.x, 5),
-                    "categories": sorted({
-                        offer.category for offer in row.offers.all()
-                        if offer.is_active
-                        and offer.category in row.categories
-                        and offer.data_mode == (
-                            DataMode.SYNTHETIC if row.is_demo else DataMode.REAL
-                        )
-                    }),
+                    "categories": sorted(
+                        {
+                            offer.category
+                            for offer in row.offers.all()
+                            if offer.is_active
+                            and offer.category in row.categories
+                            and offer.data_mode
+                            == (DataMode.SYNTHETIC if row.is_demo else DataMode.REAL)
+                        }
+                    ),
                     "profile_photo_url": InstructorSearchView._photo_url(row),
                     **InstructorSearchView._commercial_summary(row),
                 }
