@@ -1,6 +1,6 @@
 # Checkpoint do Projeto
 
-## Cartões da lista por cidade e ícones — correção local, 29/11/2026
+## Cartões da lista por cidade e ícones — produção, 29/11/2026
 
 - Removido o estilo global legado da lista de instrutores, que aplicava `flex: 1`
   também ao avatar e deformava fotos e iniciais nos cartões. O componente mantém
@@ -9,10 +9,19 @@
   `/build-assets/`, porque o frontend bloqueia `/media/` para proteger uploads
   privados. A fonte PrimeIcons em `/media/` respondia 404 em produção e deixava
   setas e outros ícones como quadrados. O bloqueio de `/media/` permanece.
-- Correção ainda local; exige novo build do frontend para aparecer na VPS.
 - Validação: 128 testes Angular, builds web e móvel aprovados. A fonte aparece
   no caminho gerado em `/build-assets/`; permanecem apenas avisos anteriores de
   orçamento do bundle e dos estilos.
+- O commit `b34bbc0` foi enviado à branch de correção e a `main` por
+  fast-forward após o CI `46280260327` aprovar backend e frontend. A VPS
+  avançou de `c60dff6` para `b34bbc0` preservando a alteração preexistente do
+  gateway. O backup validado do banco e documentos privados recebeu o marcador
+  `20261129T160209Z`; a imagem anterior foi guardada como
+  `instrutorpro-frontend:pre-directory-fix-20261129` para rollback.
+- Somente o frontend foi reconstruído e recriado. Pelo domínio HTTPS, a página
+  de busca e o readiness responderam 200, a fonte PrimeIcons respondeu 200 em
+  `/build-assets/` e `/media/` continuou respondendo 404. Backend e banco
+  permaneceram saudáveis; não houve migration nem restauração de dados.
 
 ## Publicação do quiz e zoom/rota do mapa — produção, 28/11/2026
 
