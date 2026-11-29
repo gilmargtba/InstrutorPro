@@ -1,5 +1,14 @@
 # Checkpoint do Projeto
 
+## Botão de reduzir zoom no mapa do instrutor — implementação local, 29/11/2026
+
+- O mapa de busca exibe “−” ao lado de “+” quando um instrutor está selecionado.
+  Cada toque reduz um nível até o mínimo 4, mantendo o ponto público desse
+  instrutor no centro. Ao atingir o limite, a tela informa que não é possível
+  afastar mais pelo botão. Google Maps e o mapa alternativo usam a mesma regra.
+- Validação local: 130 testes Angular e builds web/móvel aprovados. Persistem
+  os avisos anteriores de orçamento do bundle e estilos. Sem push ou deploy.
+
 ## Identificação do instrutor ao abrir rota — produção, 29/11/2026
 
 - O mapa da busca mostra “Rota para [nome]” e a cidade/UF do ponto público do

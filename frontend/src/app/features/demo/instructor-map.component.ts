@@ -240,6 +240,7 @@ import { WhatsappLinkService } from '../../core/whatsapp-link.service';
           @if (selected) {
             <div class="selected-map-zoom">
               <button type="button" (click)="zoomToSelected()" [attr.aria-label]="'Aproximar o ponto público de ' + selected.display_name" title="Aproximar o instrutor selecionado">+</button>
+              <button type="button" (click)="zoomOutFromSelected()" [attr.aria-label]="'Afastar o mapa do ponto público de ' + selected.display_name" title="Afastar o mapa do instrutor selecionado">−</button>
               <div class="selected-route-label" [title]="'Rota para ' + selected.display_name">
                 <strong>Rota para {{ selected.display_name }}</strong>
                 <small>Ponto público em {{ selected.city }}/{{ selected.uf }}</small>
@@ -733,6 +734,11 @@ export class InstructorMapComponent implements AfterViewInit, OnDestroy {
   zoomToSelected() {
     if (!this.selected) return;
     this.zoomMessage = this.map.zoomSelected() ? '' : 'Zoom máximo atingido. O mapa permanece no ponto público do instrutor selecionado.';
+  }
+
+  zoomOutFromSelected() {
+    if (!this.selected) return;
+    this.zoomMessage = this.map.zoomOutSelected() ? '' : 'Zoom mínimo atingido. O mapa permanece no ponto público do instrutor selecionado.';
   }
 
   directionsUrl(item: SearchInstructor): string {

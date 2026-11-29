@@ -21,7 +21,7 @@ describe('InstructorMapComponent geolocation', () => {
       imports: [InstructorMapComponent],
       providers: [
         {provide: InstructorSearchProvider, useValue: {geocode: () => of({results: []}), search: () => of(result), states: () => of({states: []}), availabilityInterestPolicy: () => of({enabled: false}), submitAvailabilityInterest: () => of({id: 'saved', expires_at: ''})}},
-        {provide: SearchMapProvider, useValue: {source: signal('maptiler'), mount: () => undefined, focus: () => undefined, render: () => undefined, select: () => undefined, zoomSelected: () => false, atMaxZoom: () => true, refresh: () => undefined, destroy: () => undefined}},
+        {provide: SearchMapProvider, useValue: {source: signal('maptiler'), mount: () => undefined, focus: () => undefined, render: () => undefined, select: () => undefined, zoomSelected: () => false, zoomOutSelected: () => false, atMaxZoom: () => true, refresh: () => undefined, destroy: () => undefined}},
         {provide: ActivatedRoute, useValue: {snapshot: {queryParamMap: {get: () => null}}}},
         {provide: Router, useValue: {navigate: () => Promise.resolve(true)}},
       ],
@@ -158,6 +158,11 @@ describe('InstructorMapComponent geolocation', () => {
     (fixture.nativeElement.querySelector('.selected-map-zoom button') as HTMLButtonElement).click();
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.selected-map-zoom [role="status"]')?.textContent).toContain('Zoom máximo atingido');
+    const zoomOut = spyOn(map, 'zoomOutSelected').and.returnValue(false);
+    (fixture.nativeElement.querySelectorAll('.selected-map-zoom button')[1] as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(zoomOut).toHaveBeenCalled();
+    expect(fixture.nativeElement.querySelector('.selected-map-zoom [role="status"]')?.textContent).toContain('Zoom mínimo atingido');
   });
 
   it('opens the selected city with its UF and all published instructors', () => {

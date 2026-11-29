@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { publicMediaUrl } from '../core/api-url';
 import { loadGoogleMaps } from './google-maps-loader';
-import { MapProvider, SELECTED_POINT_MAX_ZOOM } from './map.provider';
+import { MapProvider, SELECTED_POINT_MAX_ZOOM, SELECTED_POINT_MIN_ZOOM } from './map.provider';
 import { SearchInstructor } from './instructor-search.provider';
 
 @Injectable({ providedIn: 'root' })
@@ -98,6 +98,17 @@ export class GoogleMapProvider implements MapProvider {
     const position = this.selectedId ? this.markers.get(this.selectedId)?.position : undefined;
     if (position) this.map.setCenter(position);
     this.map.setZoom(Math.min((this.map.getZoom() ?? 4) + 1, SELECTED_POINT_MAX_ZOOM));
+    return true;
+  }
+
+  zoomOutSelected(): boolean {
+    if (!this.map) return false;
+    const current = this.map.getZoom() ?? SELECTED_POINT_MIN_ZOOM;
+    const next = Math.max(current - 1, SELECTED_POINT_MIN_ZOOM);
+    if (next >= current) return false;
+    const position = this.selectedId ? this.markers.get(this.selectedId)?.position : undefined;
+    if (position) this.map.setCenter(position);
+    this.map.setZoom(next);
     return true;
   }
 

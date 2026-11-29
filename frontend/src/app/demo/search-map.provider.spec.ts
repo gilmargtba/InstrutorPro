@@ -15,8 +15,8 @@ describe('SearchMapProvider', () => {
   let host: HTMLElement;
 
   beforeEach(() => {
-    leaflet = jasmine.createSpyObj('LeafletMapProvider', ['mount', 'focus', 'render', 'select', 'refresh', 'destroy']);
-    google = jasmine.createSpyObj('GoogleMapProvider', ['mountReady', 'focus', 'render', 'select', 'refresh', 'destroy']);
+    leaflet = jasmine.createSpyObj('LeafletMapProvider', ['mount', 'focus', 'render', 'select', 'zoomOutSelected', 'refresh', 'destroy']);
+    google = jasmine.createSpyObj('GoogleMapProvider', ['mountReady', 'focus', 'render', 'select', 'zoomOutSelected', 'refresh', 'destroy']);
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(withInterceptors([apiInterceptor])), provideHttpClientTesting(),
@@ -52,6 +52,9 @@ describe('SearchMapProvider', () => {
     expect(google.mountReady).toHaveBeenCalledWith(host, jasmine.any(Function), 'restricted-browser-key', 'approved-map-id');
     expect(map.source()).toBe('google');
     expect(leaflet.mount).not.toHaveBeenCalled();
+    google.zoomOutSelected.and.returnValue(true);
+    expect(map.zoomOutSelected()).toBeTrue();
+    expect(google.zoomOutSelected).toHaveBeenCalled();
   });
 
   it('falls back to Leaflet if Google fails to load', async () => {

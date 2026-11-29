@@ -77,6 +77,8 @@ export class SearchMapProvider implements MapProvider {
 
   zoomSelected(): boolean { return this.active?.zoomSelected() ?? false; }
 
+  zoomOutSelected(): boolean { return this.active?.zoomOutSelected() ?? false; }
+
   atMaxZoom(): boolean { return this.active?.atMaxZoom() ?? false; }
 
   refresh(): void { this.active?.refresh(); }

@@ -29,4 +29,18 @@ describe('GoogleMapProvider public point selection', () => {
     expect(provider.zoomSelected()).toBeFalse();
     expect(map.setZoom).toHaveBeenCalledTimes(1);
   });
+
+  it('zooms out around the selected public point and stops at the minimum', () => {
+    const provider = new GoogleMapProvider();
+    const map = jasmine.createSpyObj<google.maps.Map>('Map', ['getZoom', 'setZoom', 'setCenter']);
+    const point = {lat: -15.54, lng: -47.34};
+    Object.assign(provider, {map, markers: new Map([['instructor', {position: point}]]), selectedId: 'instructor'});
+    map.getZoom.and.returnValue(16);
+    expect(provider.zoomOutSelected()).toBeTrue();
+    expect(map.setCenter).toHaveBeenCalledWith(point);
+    expect(map.setZoom).toHaveBeenCalledWith(15);
+    map.getZoom.and.returnValue(4);
+    expect(provider.zoomOutSelected()).toBeFalse();
+    expect(map.setZoom).toHaveBeenCalledTimes(1);
+  });
 });
