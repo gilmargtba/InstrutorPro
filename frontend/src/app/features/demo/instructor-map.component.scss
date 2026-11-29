@@ -299,7 +299,7 @@ h1 span { color: var(--teal); }
 .result-action { display: flex; align-items: flex-end; flex-direction: column; }
 .result-action strong { color: var(--ink); font-size: .86rem; }
 .result-action small { color: #829398; font-size: .66rem; }
-.result-action a { margin-top: .35rem; color: var(--orange); font-size: .72rem; font-weight: 850; text-decoration: none; }
+.result-action a { max-width: 12rem; margin-top: .35rem; color: var(--orange); font-size: .72rem; font-weight: 850; overflow-wrap: anywhere; text-align: right; text-decoration: none; }
 .result-action .show-location { margin-top: .4rem; border: 0; background: transparent; color: var(--teal-dark); font-size: .72rem; font-weight: 850; cursor: pointer; }
 .result-action .whatsapp { margin-top: .45rem; border: 0; border-radius: .65rem; padding: .6rem .75rem; background: #167b55; color: #fff; font-size: .72rem; font-weight: 850; cursor: pointer; }
 .contact-error { color: #9a302c; font-weight: 750; }
@@ -356,5 +356,6 @@ h1 span { color: var(--teal); }
   .result-cards { grid-template-columns: 1fr; }
   .result-cards article { grid-template-columns: auto 1fr; }
   .result-action { grid-column: 2; align-items: flex-start; }
+  .result-action a { text-align: left; }
   .map-message { top: 8rem; width: calc(100% - 2rem); justify-content: center; flex-wrap: wrap; }
 }

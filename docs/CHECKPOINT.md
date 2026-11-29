@@ -1,5 +1,18 @@
 # Checkpoint do Projeto
 
+## Identificação do instrutor ao abrir rota — implementação local, 29/11/2026
+
+- O mapa da busca mostra “Rota para [nome]” e a cidade/UF do ponto público do
+  instrutor selecionado. O cartão de resultado também identifica o instrutor no
+  link de rota. O destino enviado ao Google Maps continua sendo a mesma
+  coordenada pública aproximada, sem origem informada pelo site.
+- A URL oficial de direções do Google Maps não oferece rótulo personalizado
+  para uma coordenada. Sem Place ID de uma ficha pública correspondente, o Google
+  pode mostrar o endereço próximo em vez do nome do instrutor; o nome é exibido
+  na plataforma antes da abertura do link.
+- Validação local: 128 testes Angular e builds web/móvel aprovados, com os avisos
+  anteriores de orçamento do bundle e estilos. Sem push ou deploy nesta fatia.
+
 ## Cartões da lista por cidade e ícones — produção, 29/11/2026
 
 - Removido o estilo global legado da lista de instrutores, que aplicava `flex: 1`

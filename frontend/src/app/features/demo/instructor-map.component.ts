@@ -240,9 +240,13 @@ import { WhatsappLinkService } from '../../core/whatsapp-link.service';
           @if (selected) {
             <div class="selected-map-zoom">
               <button type="button" (click)="zoomToSelected()" [attr.aria-label]="'Aproximar o ponto público de ' + selected.display_name" title="Aproximar o instrutor selecionado">+</button>
+              <div class="selected-route-label" [title]="'Rota para ' + selected.display_name">
+                <strong>Rota para {{ selected.display_name }}</strong>
+                <small>Ponto público em {{ selected.city }}/{{ selected.uf }}</small>
+              </div>
               <a [href]="directionsUrl(selected)" target="_blank" rel="noopener noreferrer"
                  [attr.aria-label]="'Abrir rota no Google Maps até a área pública de ' + selected.display_name">
-                <i class="pi pi-directions" aria-hidden="true"></i> Ver rota
+                <i class="pi pi-directions" aria-hidden="true"></i> Abrir no Google Maps
               </a>
               @if (zoomMessage) {<span role="status">{{ zoomMessage }}</span>}
             </div>
@@ -324,7 +328,7 @@ import { WhatsappLinkService } from '../../core/whatsapp-link.service';
                       </button>
                       <a [href]="directionsUrl(instructor)" target="_blank" rel="noopener noreferrer"
                          (click)="$event.stopPropagation()" [attr.aria-label]="'Abrir rota no Google Maps até a área pública de ' + instructor.display_name">
-                        Ver rota
+                        Rota para {{ instructor.display_name }}
                       </a>
                       <button type="button" class="whatsapp" (click)="$event.stopPropagation(); contact(instructor)"><i class="pi pi-whatsapp"></i> Chamar no WhatsApp</button>
                     </div>

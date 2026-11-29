@@ -45,7 +45,10 @@
 .directory-categories small { padding: .12rem .4rem; border: 1px solid #c8d9d5; border-radius: 1rem; color: var(--teal-dark); font-size: .7rem; }
 .directory-arrow { flex: none; color: var(--teal-dark); }
 .directory-retry { border: 0; color: var(--teal-dark); background: transparent; font-weight: 800; cursor: pointer; }
-.selected-map-zoom { position: absolute; z-index: 7; top: .5rem; left: .75rem; display: flex; align-items: center; gap: .5rem; max-width: calc(100% - 1.5rem); }
+.selected-map-zoom { position: absolute; z-index: 7; top: .5rem; left: .75rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; max-width: calc(100% - 1.5rem); }
 .selected-map-zoom button, .selected-map-zoom a { display: inline-flex; min-height: 2.5rem; align-items: center; justify-content: center; gap: .35rem; padding: .3rem .65rem; border: 1px solid #bdd5d1; border-radius: .4rem; background: #fff; color: var(--ink); font-weight: 800; text-decoration: none; cursor: pointer; box-shadow: 0 .2rem .6rem #12374626; }
 .selected-map-zoom button { width: 2.5rem; font-size: 1.5rem; }
+.selected-route-label { display: grid; max-width: min(18rem, calc(100vw - 8rem)); padding: .3rem .65rem; border: 1px solid #bdd5d1; border-radius: .4rem; background: #fff; color: var(--ink); box-shadow: 0 .2rem .6rem #12374626; }
+.selected-route-label strong { overflow: hidden; font-size: .78rem; text-overflow: ellipsis; white-space: nowrap; }
+.selected-route-label small { color: var(--muted); font-size: .68rem; }
 .selected-map-zoom span { padding: .45rem .65rem; border-radius: .5rem; background: #fff; color: var(--ink); font-size: .78rem; box-shadow: 0 .2rem .6rem #12374626; }

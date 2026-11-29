@@ -147,6 +147,8 @@ describe('InstructorMapComponent geolocation', () => {
     expect(select).toHaveBeenCalledWith('published');
     expect(fixture.componentInstance.view).toBe('map');
     const directions = fixture.nativeElement.querySelector('.selected-map-zoom a') as HTMLAnchorElement;
+    expect((fixture.nativeElement.querySelector('.selected-route-label') as HTMLElement).textContent).toContain('Rota para Instrutor Publicado');
+    expect((fixture.nativeElement.querySelector('.result-action a[target="_blank"]') as HTMLAnchorElement).textContent).toContain('Rota para Instrutor Publicado');
     const directionsUrl = new URL(directions.href);
     expect(directionsUrl.hostname).toBe('www.google.com');
     expect(directionsUrl.pathname).toBe('/maps/dir/');
