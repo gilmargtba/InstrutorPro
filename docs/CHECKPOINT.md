@@ -1,6 +1,6 @@
 # Checkpoint do Projeto
 
-## Identificação do instrutor ao abrir rota — implementação local, 29/11/2026
+## Identificação do instrutor ao abrir rota — produção, 29/11/2026
 
 - O mapa da busca mostra “Rota para [nome]” e a cidade/UF do ponto público do
   instrutor selecionado. O cartão de resultado também identifica o instrutor no
@@ -10,8 +10,17 @@
   para uma coordenada. Sem Place ID de uma ficha pública correspondente, o Google
   pode mostrar o endereço próximo em vez do nome do instrutor; o nome é exibido
   na plataforma antes da abertura do link.
-- Validação local: 128 testes Angular e builds web/móvel aprovados, com os avisos
-  anteriores de orçamento do bundle e estilos. Sem push ou deploy nesta fatia.
+- Validação: 128 testes Angular e builds web/móvel aprovados, com os avisos
+  anteriores de orçamento do bundle e estilos. O CI `46284001720` aprovou
+  backend e frontend para o commit `03d61be` antes do fast-forward de `main`.
+- Antes do deploy, o backup validado do banco e documentos privados recebeu o
+  marcador `20261129T162634Z`. A imagem anterior do frontend foi preservada
+  como `instrutorpro-frontend:pre-route-label-20261129` para rollback. A VPS
+  avançou de `64281c1` para `03d61be`, mantendo a alteração preexistente do
+  gateway; somente o frontend foi reconstruído e recriado.
+- Pelo domínio HTTPS, a busca, o novo bundle e o readiness responderam 200;
+  `/media/` continuou 404. Backend e banco permaneceram saudáveis. Não houve
+  migration nem restauração de dados.
 
 ## Cartões da lista por cidade e ícones — produção, 29/11/2026
 
