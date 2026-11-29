@@ -12,7 +12,7 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "outputPath": "dist/instrutorpro",
+            "outputPath": {"base": "dist/instrutorpro", "media": "build-assets"},
             "allowedCommonJsDependencies": ["leaflet", "leaflet.markercluster"],
             "index": "src/index.html",
             "browser": "src/main.ts",

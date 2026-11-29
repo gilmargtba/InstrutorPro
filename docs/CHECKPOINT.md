@@ -1,5 +1,19 @@
 # Checkpoint do Projeto
 
+## Cartões da lista por cidade e ícones — correção local, 29/11/2026
+
+- Removido o estilo global legado da lista de instrutores, que aplicava `flex: 1`
+  também ao avatar e deformava fotos e iniciais nos cartões. O componente mantém
+  a foto circular de tamanho fixo e o texto ocupa o espaço restante.
+- O build Angular passa a colocar fontes e demais recursos gerados em
+  `/build-assets/`, porque o frontend bloqueia `/media/` para proteger uploads
+  privados. A fonte PrimeIcons em `/media/` respondia 404 em produção e deixava
+  setas e outros ícones como quadrados. O bloqueio de `/media/` permanece.
+- Correção ainda local; exige novo build do frontend para aparecer na VPS.
+- Validação: 128 testes Angular, builds web e móvel aprovados. A fonte aparece
+  no caminho gerado em `/build-assets/`; permanecem apenas avisos anteriores de
+  orçamento do bundle e dos estilos.
+
 ## Publicação do quiz e zoom/rota do mapa — produção, 28/11/2026
 
 - Os commits `aecb998`, `d35342b` e `c283125` foram enviados para
