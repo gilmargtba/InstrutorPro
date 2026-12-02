@@ -26,6 +26,7 @@ export class GoogleMapProvider implements MapProvider {
     this.map = new Map(element, {
       center: { lat: -14.2, lng: -51.9 }, zoom: 4, mapId,
       clickableIcons: false, mapTypeControl: false, streetViewControl: false,
+      gestureHandling: 'greedy', minZoom: SELECTED_POINT_MIN_ZOOM,
       maxZoom: SELECTED_POINT_MAX_ZOOM,
     });
     this.map.addListener('zoom_changed', () => {
@@ -39,6 +40,7 @@ export class GoogleMapProvider implements MapProvider {
   }
 
   focus(latitude: number, longitude: number, zoom = 12): void {
+    this.selectedId = null;
     this.map?.setCenter({ lat: latitude, lng: longitude });
     this.map?.setZoom(zoom);
   }
@@ -113,6 +115,8 @@ export class GoogleMapProvider implements MapProvider {
   }
 
   atMaxZoom(): boolean { return (this.map?.getZoom() ?? 0) >= SELECTED_POINT_MAX_ZOOM; }
+
+  atMinZoom(): boolean { return (this.map?.getZoom() ?? SELECTED_POINT_MIN_ZOOM) <= SELECTED_POINT_MIN_ZOOM; }
 
   refresh(): void {
     const center = this.map?.getCenter();

@@ -21,7 +21,7 @@ describe('InstructorMapComponent geolocation', () => {
       imports: [InstructorMapComponent],
       providers: [
         {provide: InstructorSearchProvider, useValue: {geocode: () => of({results: []}), search: () => of(result), states: () => of({states: []}), availabilityInterestPolicy: () => of({enabled: false}), submitAvailabilityInterest: () => of({id: 'saved', expires_at: ''})}},
-        {provide: SearchMapProvider, useValue: {source: signal('maptiler'), mount: () => undefined, focus: () => undefined, render: () => undefined, select: () => undefined, zoomSelected: () => false, zoomOutSelected: () => false, atMaxZoom: () => true, refresh: () => undefined, destroy: () => undefined}},
+        {provide: SearchMapProvider, useValue: {source: signal('maptiler'), mount: () => undefined, focus: () => undefined, render: () => undefined, select: () => undefined, zoomSelected: () => false, zoomOutSelected: () => false, atMaxZoom: () => true, atMinZoom: () => false, refresh: () => undefined, destroy: () => undefined}},
         {provide: ActivatedRoute, useValue: {snapshot: {queryParamMap: {get: () => null}}}},
         {provide: Router, useValue: {navigate: () => Promise.resolve(true)}},
       ],
@@ -139,10 +139,12 @@ describe('InstructorMapComponent geolocation', () => {
     instructorButton.click();
     expect(search).toHaveBeenCalledWith(-15.54, -47.34, fixture.componentInstance.filters, 'GO', 'Formosa', 'published');
     expect(fixture.componentInstance.selected).toBe(instructor);
-    expect(fixture.componentInstance.drawerOpen).toBeTrue();
+    expect(fixture.componentInstance.drawerOpen).toBeFalse();
     expect(fixture.componentInstance.anyDistance).toBeTrue();
     const map = TestBed.inject(SearchMapProvider);
     const select = spyOn(map, 'select');
+    (fixture.nativeElement.querySelector('button[aria-label="Abrir resultados"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
     (fixture.nativeElement.querySelector('.show-location') as HTMLButtonElement).click();
     expect(select).toHaveBeenCalledWith('published');
     expect(fixture.componentInstance.view).toBe('map');
@@ -182,6 +184,45 @@ describe('InstructorMapComponent geolocation', () => {
     expect(search).toHaveBeenCalledWith(-15.54, -47.34, fixture.componentInstance.filters, 'GO', 'Formosa');
     expect(fixture.componentInstance.filters.radius).toBeNull();
     expect(fixture.componentInstance.filters.category).toBe('');
+  });
+
+  it('keeps the selected point visible until the visitor opens its card', () => {
+    const fixture = TestBed.createComponent(InstructorMapComponent);
+    fixture.detectChanges();
+    const instructor = {
+      id: 'published', display_name: 'Instrutor Publicado', latitude: -18.01,
+      longitude: -49.37, city: 'Goiatuba', uf: 'GO',
+    } as SearchInstructor;
+    fixture.componentInstance.items = [instructor];
+    fixture.componentInstance.searched = true;
+    fixture.componentInstance.select(instructor);
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.drawerOpen).toBeFalse();
+    expect(fixture.componentInstance.selected).toBe(instructor);
+    fixture.componentInstance.toggleDrawer();
+    expect(fixture.componentInstance.drawerOpen).toBeTrue();
+    expect(fixture.componentInstance.visibleItems).toEqual([instructor]);
+  });
+
+  it('prevents the page from scrolling when the selected map reaches either zoom limit', () => {
+    const fixture = TestBed.createComponent(InstructorMapComponent);
+    fixture.detectChanges();
+    fixture.componentInstance.selected = {display_name: 'Instrutor Publicado'} as SearchInstructor;
+    const map = TestBed.inject(SearchMapProvider);
+    const maxZoom = spyOn(map, 'atMaxZoom').and.returnValue(true);
+    const minZoom = spyOn(map, 'atMinZoom').and.returnValue(false);
+    const mapElement = fixture.nativeElement.querySelector('.leaflet-map') as HTMLElement;
+    const zoomIn = new WheelEvent('wheel', {deltaY: -120, cancelable: true});
+    mapElement.dispatchEvent(zoomIn);
+    expect(zoomIn.defaultPrevented).toBeTrue();
+    expect(fixture.componentInstance.zoomMessage).toContain('Zoom máximo atingido');
+    maxZoom.and.returnValue(false);
+    minZoom.and.returnValue(true);
+    const zoomOut = new WheelEvent('wheel', {deltaY: 120, cancelable: true});
+    mapElement.dispatchEvent(zoomOut);
+    expect(zoomOut.defaultPrevented).toBeTrue();
+    expect(fixture.componentInstance.zoomMessage).toContain('Zoom mínimo atingido');
   });
 
   it('searches with coordinates only after explicit permission', async () => {
@@ -376,7 +417,7 @@ describe('InstructorMapComponent geolocation', () => {
     expect(search).toHaveBeenCalledWith(-18.01, -49.37, fixture.componentInstance.filters, 'GO', 'Goiatuba', 'published');
     expect(focus).toHaveBeenCalledWith(-18.01, -49.37, 12);
     expect(fixture.componentInstance.selected?.id).toBe('published');
-    expect(fixture.componentInstance.drawerOpen).toBeTrue();
+    expect(fixture.componentInstance.drawerOpen).toBeFalse();
   });
 
   it('keeps a Goiatuba city search scoped when its link omits cidade', () => {
@@ -460,13 +501,13 @@ describe('InstructorMapComponent geolocation', () => {
     expect(component.visibleItems).toEqual([first, second]);
 
     component.select(second);
-    expect(component.drawerOpen).toBeTrue();
+    expect(component.drawerOpen).toBeFalse();
     expect(component.visibleItems).toEqual([second]);
     component.openResultList();
     expect(component.visibleItems).toEqual([first, second]);
   });
 
-  it('shows a single instructor card as soon as the search finishes', () => {
+  it('selects the only instructor without hiding the map behind a card', () => {
     const fixture = TestBed.createComponent(InstructorMapComponent);
     const api = TestBed.inject(InstructorSearchProvider);
     const one: SearchInstructor = {
@@ -485,7 +526,7 @@ describe('InstructorMapComponent geolocation', () => {
     fixture.detectChanges();
     fixture.componentInstance.filters.location='Goiatuba';
     fixture.componentInstance.search();
-    expect(fixture.componentInstance.drawerOpen).toBeTrue();
+    expect(fixture.componentInstance.drawerOpen).toBeFalse();
     expect(fixture.componentInstance.selected).toBe(one);
   });
 

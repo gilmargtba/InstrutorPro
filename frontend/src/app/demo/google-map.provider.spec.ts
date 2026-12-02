@@ -43,4 +43,18 @@ describe('GoogleMapProvider public point selection', () => {
     expect(provider.zoomOutSelected()).toBeFalse();
     expect(map.setZoom).toHaveBeenCalledTimes(1);
   });
+
+  it('releases the old selection before focusing a new search area', () => {
+    const provider = new GoogleMapProvider();
+    const map = jasmine.createSpyObj<google.maps.Map>('Map', ['setCenter', 'setZoom', 'getZoom']);
+    map.getZoom.and.returnValue(12);
+    Object.assign(provider, {map, selectedId: 'previous-instructor'});
+    provider.focus(-18.01, -49.37, 12);
+    expect((provider as unknown as {selectedId: string | null}).selectedId).toBeNull();
+    expect(map.setCenter).toHaveBeenCalledWith({lat: -18.01, lng: -49.37});
+    expect(map.setZoom).toHaveBeenCalledWith(12);
+    expect(provider.atMinZoom()).toBeFalse();
+    map.getZoom.and.returnValue(4);
+    expect(provider.atMinZoom()).toBeTrue();
+  });
 });

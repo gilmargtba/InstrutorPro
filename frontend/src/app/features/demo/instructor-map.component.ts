@@ -236,7 +236,7 @@ import { WhatsappLinkService } from '../../core/whatsapp-link.service';
         </div>
 
         <div class="map-stage" [class.list-view]="view === 'list'" [class.google-map]="mapSource() === 'google'">
-          <div class="leaflet-map" #map (wheel)="onMapWheel($event)"></div>
+          <div class="leaflet-map" #map></div>
           @if (selected) {
             <div class="selected-map-zoom">
               <button type="button" (click)="zoomToSelected()" [attr.aria-label]="'Aproximar o ponto público de ' + selected.display_name" title="Aproximar o instrutor selecionado">+</button>
@@ -283,8 +283,11 @@ import { WhatsappLinkService } from '../../core/whatsapp-link.service';
               <span class="drawer-handle" aria-hidden="true"></span>
               <div>
                 <strong>{{ items.length }} {{ items.length === 1 ? 'instrutor encontrado' : 'instrutores encontrados' }}</strong>
-                <small>{{filters.ordering==='price'?'Ordenados por menor preço':'Ordenados por distância'}}</small>
+                <small>{{ selected && !drawerOpen && view === 'map' ? selected.display_name : (filters.ordering==='price'?'Ordenados por menor preço':'Ordenados por distância') }}</small>
               </div>
+              @if (selected && !drawerOpen && view === 'map') {
+                <button type="button" class="show-all" (click)="toggleDrawer()">Ver perfil e contato</button>
+              }
               @if (drawerOpen && selected && !showAllResults) {
                 <button type="button" class="show-all" (click)="openResultList()">Ver todos</button>
               }
@@ -386,6 +389,7 @@ import { WhatsappLinkService } from '../../core/whatsapp-link.service';
 })
 export class InstructorMapComponent implements AfterViewInit, OnDestroy {
   @ViewChild('map') mapElement!: ElementRef<HTMLElement>;
+  private readonly mapWheelListener = (event: WheelEvent) => this.onMapWheel(event);
 
   private readonly api = inject(InstructorSearchProvider);
   private readonly map = inject(SearchMapProvider);
@@ -461,6 +465,7 @@ export class InstructorMapComponent implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit() {
+    this.mapElement.nativeElement.addEventListener('wheel', this.mapWheelListener, {capture: true, passive: false});
     this.map.mount(this.mapElement.nativeElement, (id) => {
       const item = this.items.find((candidate) => candidate.id === id);
       if (item) this.select(item);
@@ -665,7 +670,7 @@ export class InstructorMapComponent implements AfterViewInit, OnDestroy {
             this.items = response.results;
             this.selected = this.items.find(item => item.id === this.requestedInstructorId) ?? (this.items.length === 1 ? this.items[0] : null);
             this.loading = false;
-            this.drawerOpen = !!this.selected;
+            this.drawerOpen = false;
             this.showAllResults = !this.selected;
             this.map.render(this.items, this.selected?.id ?? null);
             if (!this.items.length && point.uf && this.searchHasNoRestrictiveFilters()) {
@@ -714,7 +719,7 @@ export class InstructorMapComponent implements AfterViewInit, OnDestroy {
     this.searched=true;this.loading=true;this.error=false;this.scrollToResults();
     this.map.focus(latitude,longitude,12);
     this.searchRequest = this.api.search(latitude,longitude,this.filters).subscribe({
-      next:response=>{if(revision!==this.searchRevision)return;this.items=response.results;this.selected=this.items.length===1?this.items[0]:null;this.loading=false;this.drawerOpen=this.items.length===1;this.showAllResults=this.items.length!==1;this.map.render(this.items,this.selected?.id??null);if(!this.items.length && this.searchHasNoRestrictiveFilters())this.offerInterest(revision);this.changeDetector.detectChanges()},
+      next:response=>{if(revision!==this.searchRevision)return;this.items=response.results;this.selected=this.items.length===1?this.items[0]:null;this.loading=false;this.drawerOpen=false;this.showAllResults=this.items.length!==1;this.map.render(this.items,this.selected?.id??null);if(!this.items.length && this.searchHasNoRestrictiveFilters())this.offerInterest(revision);this.changeDetector.detectChanges()},
       error:()=>{if(revision===this.searchRevision)this.fail()},
     });
   }
@@ -723,7 +728,7 @@ export class InstructorMapComponent implements AfterViewInit, OnDestroy {
     this.selected = item;
     this.zoomMessage = '';
     this.showAllResults = false;
-    this.drawerOpen = true;
+    this.drawerOpen = false;
     if (this.view === 'list') {
       this.view = 'map';
       setTimeout(() => this.map.refresh());
@@ -750,9 +755,16 @@ export class InstructorMapComponent implements AfterViewInit, OnDestroy {
   }
 
   onMapWheel(event: WheelEvent) {
-    if (this.selected && event.deltaY < 0 && this.map.atMaxZoom()) {
-      this.zoomMessage = 'Zoom máximo atingido. O mapa permanece no ponto público do instrutor selecionado.';
+    if (!this.selected || event.deltaY === 0) return;
+    const zoomIn = event.deltaY < 0;
+    if (zoomIn ? this.map.atMaxZoom() : this.map.atMinZoom()) {
+      event.preventDefault();
+      this.zoomMessage = zoomIn
+        ? 'Zoom máximo atingido. O mapa permanece no ponto público do instrutor selecionado.'
+        : 'Zoom mínimo atingido. O mapa permanece no ponto público do instrutor selecionado.';
       this.changeDetector.markForCheck();
+    } else {
+      this.zoomMessage = '';
     }
   }
 
@@ -781,7 +793,6 @@ export class InstructorMapComponent implements AfterViewInit, OnDestroy {
 
   toggleDrawer() {
     this.drawerOpen = !this.drawerOpen;
-    if (this.drawerOpen) this.showAllResults = true;
   }
 
   contact(item: SearchInstructor) {
@@ -847,7 +858,15 @@ export class InstructorMapComponent implements AfterViewInit, OnDestroy {
   formatPrice(value:number):string { return new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(value)); }
 
   private scrollToResults() {
-    setTimeout(() => document.getElementById('resultado-busca')?.scrollIntoView({ behavior: 'smooth' }));
+    setTimeout(() => {
+      const target = document.getElementById('resultado-busca');
+      if (!target) return;
+      const header = document.querySelector<HTMLElement>('.topbar, .mobile-topbar');
+      window.scrollTo({
+        top: Math.max(0, window.scrollY + target.getBoundingClientRect().top - (header?.offsetHeight ?? 0) - 8),
+        behavior: 'smooth',
+      });
+    });
   }
 
   private fail() {
@@ -869,6 +888,7 @@ export class InstructorMapComponent implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    this.mapElement?.nativeElement.removeEventListener('wheel', this.mapWheelListener, true);
     this.beginSearch();
     this.directoryRequest?.unsubscribe();
     this.suggestionsRequest.unsubscribe();

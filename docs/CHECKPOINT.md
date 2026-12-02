@@ -1,5 +1,21 @@
 # Checkpoint do Projeto
 
+## Estabilidade do mapa de busca — validação local, 02/12/2026
+
+- Reproduzida na busca pública a rolagem da página quando a roda era usada no
+  limite de zoom; o mapa saía da área visível. O mapa Google agora consome o
+  gesto de zoom, com limites mínimo e máximo, e a captura da roda impede a
+  rolagem da página nesses limites. O aviso informa o limite alcançado.
+- O cartão do instrutor selecionado começa recolhido para manter o marcador
+  visível. Um botão abre perfil e contato; a seleção e o centro do mapa são
+  preservados. A área do mapa foi ajustada para telas pequenas e grandes, e a
+  rolagem automática da busca considera a altura real do cabeçalho.
+- Validação: 133 testes Angular e builds web/móvel aprovados. Persistem avisos
+  anteriores de orçamento do bundle e estilos. Sem alteração de API, banco,
+  coordenadas publicadas ou migration. Ainda não houve push nem deploy desta
+  fatia; a inspeção visual final no navegador local ficou pendente após perda
+  da conexão da ferramenta de navegação.
+
 ## Botão de reduzir zoom no mapa do instrutor — produção, 29/11/2026
 
 - O mapa de busca exibe “−” ao lado de “+” quando um instrutor está selecionado.

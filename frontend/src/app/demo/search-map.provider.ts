@@ -81,6 +81,8 @@ export class SearchMapProvider implements MapProvider {
 
   atMaxZoom(): boolean { return this.active?.atMaxZoom() ?? false; }
 
+  atMinZoom(): boolean { return this.active?.atMinZoom() ?? false; }
+
   refresh(): void { this.active?.refresh(); }
 
   destroy(): void {
