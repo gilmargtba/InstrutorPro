@@ -1,13 +1,22 @@
 # Checkpoint do Projeto
 
-## Botão de reduzir zoom no mapa do instrutor — implementação local, 29/11/2026
+## Botão de reduzir zoom no mapa do instrutor — produção, 29/11/2026
 
 - O mapa de busca exibe “−” ao lado de “+” quando um instrutor está selecionado.
   Cada toque reduz um nível até o mínimo 4, mantendo o ponto público desse
   instrutor no centro. Ao atingir o limite, a tela informa que não é possível
   afastar mais pelo botão. Google Maps e o mapa alternativo usam a mesma regra.
-- Validação local: 130 testes Angular e builds web/móvel aprovados. Persistem
-  os avisos anteriores de orçamento do bundle e estilos. Sem push ou deploy.
+- Validação local: 130 testes Angular e builds web/móvel aprovados. O CI
+  `46340458323` aprovou backend e frontend no commit `582c4c0`. Persistem
+  os avisos anteriores de orçamento do bundle e estilos.
+- A branch da fatia e `main` receberam o commit por fast-forward. Antes do
+  deploy, o backup validado de banco e documentos privados recebeu o marcador
+  `20261130T022252Z`; a imagem anterior do frontend foi preservada como
+  `instrutorpro-frontend:pre-map-zoomout-20261129` para rollback.
+- A VPS avançou para `582c4c0`, preservando a alteração preexistente do
+  gateway; somente o frontend foi reconstruído e recriado. Pelo domínio HTTPS,
+  a busca, o novo bundle e o readiness responderam 200. O bundle contém o aviso
+  de zoom mínimo. Backend e banco permaneceram saudáveis. Sem migration.
 
 ## Identificação do instrutor ao abrir rota — produção, 29/11/2026
 
