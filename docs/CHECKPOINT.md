@@ -1,6 +1,6 @@
 # Checkpoint do Projeto
 
-## Estabilidade do mapa de busca — validação local, 02/12/2026
+## Estabilidade do mapa de busca — produção, 02/12/2026
 
 - Reproduzida na busca pública a rolagem da página quando a roda era usada no
   limite de zoom; o mapa saía da área visível. O mapa Google agora consome o
@@ -10,11 +10,21 @@
   visível. Um botão abre perfil e contato; a seleção e o centro do mapa são
   preservados. A área do mapa foi ajustada para telas pequenas e grandes, e a
   rolagem automática da busca considera a altura real do cabeçalho.
-- Validação: 133 testes Angular e builds web/móvel aprovados. Persistem avisos
-  anteriores de orçamento do bundle e estilos. Sem alteração de API, banco,
-  coordenadas publicadas ou migration. Ainda não houve push nem deploy desta
-  fatia; a inspeção visual final no navegador local ficou pendente após perda
-  da conexão da ferramenta de navegação.
+- Validação: 133 testes Angular e builds web/móvel aprovados. O CI
+  `46964557895` aprovou o commit `dec078d` antes do avanço sem force push
+  de `origin/main`. Persistem avisos anteriores de orçamento do bundle e
+  estilos. Sem alteração de API, banco, coordenadas publicadas ou migration.
+- Antes do deploy, o backup validado de banco e documentos privados recebeu
+  o marcador UTC `20261203T010948Z`; a imagem anterior do frontend foi
+  preservada como `instrutorpro-frontend:pre-map-stability-20261202`.
+- A VPS avançou por fast-forward para `dec078d`, preservando a alteração
+  preexistente do gateway. Somente o frontend foi reconstruído e recriado.
+  Página pública e readiness responderam 200; banco, backend e demais
+  serviços permaneceram ativos. O bundle servido contém a correção.
+- Inspeção no navegador em tela larga e móvel: marcador visível com o cartão
+  recolhido; o botão abriu perfil e contato. No zoom 18, a roda sobre o mapa
+  manteve `scrollY` e a posição do mapa em ambas as larguras e exibiu o aviso
+  de limite.
 
 ## Botão de reduzir zoom no mapa do instrutor — produção, 29/11/2026
 
